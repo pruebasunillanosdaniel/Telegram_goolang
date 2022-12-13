@@ -15,7 +15,7 @@ func Create_document(Archivo *http.Response, datos_id_user int, file_name_telegr
 	if ext != "" {
 		punto = "."
 	}
-	out, err := os.Create("../database/" + strconv.Itoa(datos_id_user) + "/" + file_name_telegram + punto + ext)
+	out, err := os.Create("./database/" + strconv.Itoa(datos_id_user) + "/" + file_name_telegram + punto + ext)
 
 	if err != nil {
 		log.Println(err)
