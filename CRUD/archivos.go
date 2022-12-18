@@ -31,3 +31,11 @@ func Create_document(Archivo *http.Response, datos_id_user int, file_name_telegr
 	}
 	return nil
 }
+func Exits_file(id_name int, id_file int) bool {
+	directory := "./database/" + strconv.Itoa(id_name)
+	_, err := os.Stat(directory + "/" + strconv.Itoa(id_file))
+	if err == nil {
+		return true
+	}
+	return false
+}

@@ -10,6 +10,8 @@ import (
 	"net/http"
 )
 
+ 
+
 func Get_data(method string) (interface{}, error) {
 	var API_TELEGRAM = utilidadedaes.API_TELEGRAM
 	var Token = utilidadedaes.Token
