@@ -1,53 +1,12 @@
-package main
+package Api
 
 import (
 	"PreProyecto2/Telegram"
 	"PreProyecto2/utilidadedaes"
-	"fmt"
-	"log"
-	"net/http"
-	H "net/http"
-
-	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
+	"log"
+	H "net/http"
 )
-
-type Telegram_menssages struct {
-	name    string
-	mensage string
-}
-
-func main() {
-	Iniciar()
-	fmt.Println("hola")
-}
-
-func CORSMiddleware() gin.HandlerFunc {
-	return func(c *gin.Context) {
-		c.Writer.Header().Set("Access-Control-Allow-Origin", "*")
-		c.Writer.Header().Set("Access-Control-Allow-Credentials", "true")
-		c.Writer.Header().Set("Access-Control-Allow-Headers", "Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, accept, origin, Cache-Control, X-Requested-With")
-		c.Writer.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS, GET, PUT")
-
-		if c.Request.Method == "OPTIONS" {
-			c.AbortWithStatus(204)
-			return
-		}
-
-		c.Next()
-	}
-}
-
-func Iniciar() {
-	r := gin.Default()
-	r.Use(cors.Default())
-	r.GET("/", func(ctx *gin.Context) {
-		http.Redirect(ctx.Writer, ctx.Request, "/get_datos", http.StatusOK)
-	})
-	r.GET("/get_datos", Get_Updates)
-	r.POST("/send_mensages", Get_Updates)
-	r.Run(":7000")
-}
 
 func Get_Updates(c *gin.Context) {
 	temp, er := Telegram.Get_data("getUpdates")
@@ -61,6 +20,7 @@ func Get_Updates(c *gin.Context) {
 	var datos = make(map[int]string)
 	for k, v := range mensajes {
 		message := (v.(map[string]interface{}))["message"].(map[string]interface{})
+
 		if _, ex := message["document"]; ex {
 			datos[k] = "es documento"
 			Telegram.Get_file_direct(message, utilidadedaes.Document)
