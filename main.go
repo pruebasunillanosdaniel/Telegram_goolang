@@ -1,12 +1,12 @@
 package main
 
 import (
-	"PreProyecto2/Server/Api"
+	"PreProyecto2/Server"
 )
 
 func main() {
 
-	go Api.Iniciar()
+	go Server.Iniciar()
 
 	for {
 

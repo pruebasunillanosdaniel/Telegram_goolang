@@ -24,3 +24,8 @@ type Files struct {
 	Usuario     int
 	Extension   string
 }
+
+type State struct {
+	Ok   string      `json:OK`
+	Data interface{} `json:Data`
+}

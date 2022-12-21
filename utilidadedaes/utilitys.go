@@ -31,6 +31,7 @@ func Extensions(ext string) string {
 	}
 
 }
+
 func Exist_dir(name string) {
 	var path string = "./database/" + name
 	if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
