@@ -21,8 +21,10 @@
 <body>
     <div class="jumbotron jumbotron-fluid mx-auto ">
         <div class="container  ">
-          <h1 class="display-4">{{.Ok}}</h1>
-          <p class="lead">{{.Data}}</p>
+          {{range $index, $element := .Data}}
+          <h1 class="display-4">{{$index}}</h1>
+          <p class="lead">{{$element}}</p>
+          {{end}}
         </div>
       </div>
 </body>
